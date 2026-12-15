@@ -1,0 +1,35 @@
+server:
+  port: 8081
+spring:
+  application:
+    name: fyErpGateway
+  config:
+    import:
+      - nacos:nacos-config.yml
+  cloud:
+    nacos:
+      config:
+        server-addr: 192.168.0.103:8848
+        username: localUser
+        password: 123456aA
+        namespace: public
+        group: DEFAULT_GROUP
+    gateway:
+      server:
+        webflux:
+          discovery:
+            locator:
+              enabled: true
+          routes:
+            - id: user-service
+              uri: lb://user-service     # lb:// 走 Nacos 负载均衡
+              predicates:
+                - Path=/users/**
+              filters:
+                - StripPrefix=1
+            - id: order-service
+              uri: lb://order-service
+              predicates:
+                - Path=/orders/**
+              filters:
+                - StripPrefix=1
