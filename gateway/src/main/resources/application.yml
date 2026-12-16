@@ -8,9 +8,9 @@ spring:
       - optional:nacos:nacos-config.yml
   cloud:
     nacos:
-      server-addr: 127.0.0.1:8848
-      username: nacos
-      password: 123456aA
+      server-addr: ${fy-erp-nacos-server-addr}
+      username:  ${fy-erp-nacos-username}
+      password: ${fy-erp-nacos-password}
       config:
         namespace: public
         group: DEFAULT_GROUP

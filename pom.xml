@@ -100,17 +100,7 @@
                 </configuration>
             </plugin>
 
-            <!-- 使用 maven-dependency-plugin 排除传递引入的默认 Logback 日志 starter -->
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-dependency-plugin</artifactId>
-                <configuration>
-                    <excludes>
-                        <!-- 全局排除所有传递引入的默认 Logback 日志 starter -->
-                        <exclude>org.springframework.boot:spring-boot-starter-logging</exclude>
-                    </excludes>
-                </configuration>
-            </plugin>
+
         </plugins>
     </build>
 

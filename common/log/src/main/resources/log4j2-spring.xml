@@ -1,52 +1,44 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--日志级别以及优先级排序: OFF > FATAL > ERROR > WARN > INFO > DEBUG > TRACE > ALL -->
-<!--Configuration后面的status，这个用于设置log4j2自身内部的信息输出，可以不设置，当设置成trace时，你会看到log4j2内部各种详细输出 -->
-<!--monitorInterval：Log4j能够自动检测修改配置 文件和重新配置本身，设置间隔秒数 -->
-<configuration status="INFO" monitorInterval="30">
-    <!--<contextName>log4j2</contextName>-->
+<!-- 优先级: OFF > FATAL > ERROR > WARN > INFO > DEBUG > TRACE > ALL -->
+<!-- status: log4j2 自身内部日志级别; monitorInterval: 配置热加载秒数 -->
+<configuration status="WARN" monitorInterval="60">
+
     <properties>
-        <!--${sys:catalina.home}表示linux中环境变量中的tomcat根目录 用户主目录-->
-        <!--原来用logback时候在统一配置中心也配置一个logging.path=/opt/tomcat-log/${spring.application.name}   LOG_PATH是内置变量-->
-        <!--${sys:user.home}  用户主目录-->
-        <Property name="log_path">${sys:user.home}/fyErp/logs</Property>
-
-        <!-- 保留日志天数 D H M S 分别对应天 小时 分钟 秒 -->
-        <property name="KEEP_LOG_DAY">60D</property>
-        <!-- 日志切割的最小单位 -->
-        <property name="EVERY_FILE_SIZE">5M</property>
+        <!-- 用应用名做目录，跟随 spring.application.name；取不到时回落到 app -->
+        <Property name="APP_NAME">${spring:spring.application.name:-app}</Property>
+        <!-- 日志根目录：默认用户主目录，可用 -Dlog.base=/var/log 覆盖 -->
+        <Property name="log_path">${sys:log.base:-${sys:user.home}/fyErp/logs}/${APP_NAME}</Property>
+        <!-- 保留天数 / 单文件切割大小 -->
+        <Property name="KEEP_LOG_DAY">60D</Property>
+        <Property name="ERROR_KEEP_LOG_DAY">180D</Property>
+        <Property name="EVERY_FILE_SIZE">5M</Property>
+        <!-- 文件统一输出格式（不带颜色） -->
+        <Property name="FILE_PATTERN">[%d{yyyy-MM-dd HH:mm:ss.SSS}][%t][%-5p][%c:%L] %m%n</Property>
     </properties>
-    <!--先定义所有的appender -->
-    <appenders>
-        <console name="Console" target="SYSTEM_OUT">
-            <!--输出日志的格式 -->
-            <PatternLayout  charset="UTF-8" pattern="[%d][%t][%p][%c:%L] %m%n"/>
-            <ThresholdFilter level="info" onMatch="ACCEPT" onMismatch="DENY" />
-        </console>
-        <!--这个输出控制台的配置 -->
-        <!--<console name="Console" target="SYSTEM_OUT" follow="false">-->
-        <!--&lt;!&ndash;输出日志的格式 &ndash;&gt;-->
-        <!--<PatternLayout pattern="%date{yyyy-MM-dd HH:mm:ss.SSS} %level [%thread][%file:%line] - %msg%n" />-->
-        <!--</console>-->
 
-        <!-- 这个会打印出所有的info及以下级别的信息，每次大小超过size，则这size大小的日志会自动存入按年份-月份建立的文件夹下面并进行压缩，作为存档 -->
-        <RollingFile name="RollingFileInfo" fileName="${log_path}/info-latest.log" filePattern="${log_path}/$${date:yyyy-MM-dd}/info-%d{yyyy-MM-dd}-%i.log">
-            <!--控制台只输出level及以上级别的信息（onMatch），其他的直接拒绝（onMismatch） -->
-            <ThresholdFilter level="info" onMatch="ACCEPT" onMismatch="DENY" />
-            <!--<Filters>-->
-            <!--<ThresholdFilter level="INFO"/>-->
-            <!--<ThresholdFilter level="WARN" onMatch="DENY"-->
-            <!--onMismatch="NEUTRAL"/>-->
-            <!--</Filters>-->
-            <PatternLayout  charset="UTF-8" pattern="[%d][%t][%p][%c:%L] %m%n"/>
+    <appenders>
+        <!-- ===== 控制台：彩色输出 ===== -->
+        <!-- 关键点：
+             1) disableAnsi="false" + 直接写 ANSI 转义（Spring Boot 4.x 默认不再自动上色，需显式开启）
+             2) %highlight{...} 按级别给整段上色；IDEA / Windows Terminal / WSL 原生支持 ANSI
+             3) 若用 Spring 的 %clr 转换符，需引入 spring-boot-starter-log4j2 后由其自动注册，
+                这里采用 log4j2 原生 %highlight / %style，避免依赖 Spring 转换器版本差异 -->
+        <Console name="Console" target="SYSTEM_OUT" follow="false">
+            <PatternLayout charset="UTF-8" disableAnsi="false" noConsoleNoAnsi="false"
+                           pattern="%style{%d{yyyy-MM-dd HH:mm:ss.SSS}}{blue} %style{[%15.15t]}{cyan} %highlight{%-5level}{FATAL=bg_red, ERROR=red, WARN=yellow bold, INFO=green, DEBUG=cyan, TRACE=magenta} %style{%logger{36}:%L}{blue} %highlight{-%m%n%ex}{FATAL=bg_red, ERROR=red, WARN=yellow bold, INFO=cyan, DEBUG=cyan, TRACE=magenta}" />
+            <ThresholdFilter level="info" onMatch="ACCEPT" onMismatch="DENY"/>
+        </Console>
+
+        <!-- ===== info 及以上 ===== -->
+        <RollingFile name="RollingFileInfo" fileName="${log_path}/info-latest.log"
+                     filePattern="${log_path}/$${date:yyyy-MM-dd}/info-%d{yyyy-MM-dd}-%i.log">
+            <ThresholdFilter level="info" onMatch="ACCEPT" onMismatch="DENY"/>
+            <PatternLayout charset="UTF-8" pattern="${FILE_PATTERN}"/>
             <Policies>
-                <!-- 归档每天的文件 -->
-                <!--<TimeBasedTriggeringPolicy interval="1" modulate="true"/>-->
-                <TimeBasedTriggeringPolicy />
-                <!-- 限制单个文件大小 -->
+                <TimeBasedTriggeringPolicy interval="1" modulate="true"/>
                 <SizeBasedTriggeringPolicy size="${EVERY_FILE_SIZE}"/>
             </Policies>
-            <!-- 限制每天文件个数 --> <!-- DefaultRolloverStrategy属性如不设置，则默认为最多同一文件夹下7个文件，这里设置了100 -->
-            <DefaultRolloverStrategy  max="256">
+            <DefaultRolloverStrategy max="256">
                 <Delete basePath="${log_path}/" maxDepth="3">
                     <IfFileName glob="*/*info*.log"/>
                     <IfLastModified age="${KEEP_LOG_DAY}"/>
@@ -54,54 +46,62 @@
             </DefaultRolloverStrategy>
         </RollingFile>
 
-
-        <RollingFile name="RollingFileWarn" fileName="${log_path}/warn-latest.log" filePattern="${log_path}/$${date:yyyy-MM-dd}/warn-%d{yyyy-MM-dd}-%i.log">
-            <ThresholdFilter level="warn" onMatch="ACCEPT" onMismatch="DENY" />
-            <!--<PatternLayout  charset="UTF-8" pattern="[%d{HH:mm:ss:SSS}] [%p] - %l - %m%n" />-->
-            <PatternLayout  charset="UTF-8" pattern="[%d][%t][%p][%c:%L] %m%n"/>
+        <!-- ===== warn 及以上 ===== -->
+        <RollingFile name="RollingFileWarn" fileName="${log_path}/warn-latest.log"
+                     filePattern="${log_path}/$${date:yyyy-MM-dd}/warn-%d{yyyy-MM-dd}-%i.log">
+            <Filters>
+                <!-- 只要 [WARN, ERROR) 区间：ERROR 归 error 文件，避免三份重复 -->
+                <ThresholdFilter level="error" onMatch="DENY" onMismatch="NEUTRAL"/>
+                <ThresholdFilter level="warn" onMatch="ACCEPT" onMismatch="DENY"/>
+            </Filters>
+            <PatternLayout charset="UTF-8" pattern="${FILE_PATTERN}"/>
             <Policies>
-                <TimeBasedTriggeringPolicy />
-                <SizeBasedTriggeringPolicy size="${EVERY_FILE_SIZE}" />
+                <TimeBasedTriggeringPolicy interval="1" modulate="true"/>
+                <SizeBasedTriggeringPolicy size="${EVERY_FILE_SIZE}"/>
             </Policies>
-            <!-- DefaultRolloverStrategy属性如不设置，则默认为最多同一文件夹下7个文件，这里设置了100 -->
-            <DefaultRolloverStrategy  max="256">
+            <DefaultRolloverStrategy max="256">
                 <Delete basePath="${log_path}/" maxDepth="3">
                     <IfFileName glob="*/*warn*.log"/>
                     <IfLastModified age="${KEEP_LOG_DAY}"/>
                 </Delete>
             </DefaultRolloverStrategy>
         </RollingFile>
-        <RollingFile name="RollingFileError" fileName="${log_path}/error-latest.log" filePattern="${log_path}/$${date:yyyy-MM-dd}/error-%d{yyyy-MM-dd}-%i.log">
-            <ThresholdFilter level="error" onMatch="ACCEPT" onMismatch="DENY" />
-            <!--<PatternLayout  charset="UTF-8" pattern="[%d{HH:mm:ss:SSS}] [%p] - %l - %m%n" />-->
-            <PatternLayout  charset="UTF-8" pattern="[%d][%t][%p][%c:%L] %m%n"/>
+
+        <!-- ===== error 及以上（单独保留更久） ===== -->
+        <RollingFile name="RollingFileError" fileName="${log_path}/error-latest.log"
+                     filePattern="${log_path}/$${date:yyyy-MM-dd}/error-%d{yyyy-MM-dd}-%i.log">
+            <ThresholdFilter level="error" onMatch="ACCEPT" onMismatch="DENY"/>
+            <PatternLayout charset="UTF-8" pattern="${FILE_PATTERN}"/>
             <Policies>
-                <TimeBasedTriggeringPolicy />
-                <SizeBasedTriggeringPolicy size="1${EVERY_FILE_SIZE}" />
+                <TimeBasedTriggeringPolicy interval="1" modulate="true"/>
+                <SizeBasedTriggeringPolicy size="${EVERY_FILE_SIZE}"/>
             </Policies>
-            <!-- DefaultRolloverStrategy属性如不设置，则默认为最多同一文件夹下7个文件，这里设置了100 -->
-            <DefaultRolloverStrategy  max="256">
+            <DefaultRolloverStrategy max="256">
                 <Delete basePath="${log_path}/" maxDepth="3">
                     <IfFileName glob="*/*error*.log"/>
-                    <IfLastModified age="180D"/>
+                    <IfLastModified age="${ERROR_KEEP_LOG_DAY}"/>
                 </Delete>
             </DefaultRolloverStrategy>
         </RollingFile>
     </appenders>
-    <!--然后定义logger，只有定义了logger并引入的appender，appender才会生效 -->
+
     <loggers>
-        <!--过滤掉spring和mybatis的一些无用的DEBUG信息 -->
-        <logger name="org.springframework" level="INFO"></logger>
-        <logger name="org.mybatis" level="DEBUG"></logger>
-        <!--<root level="all">-->
-        <root level="ALL">
-            <appender-ref ref="Console" />
-            <appender-ref ref="RollingFileInfo" />
-            <appender-ref ref="RollingFileWarn" />
-            <appender-ref ref="RollingFileError" />
-        </root>
-        <logger name="cn.timebusker.util" level="INFO">
-            <appender-ref ref="RollingFileInfo" />
-        </logger>
+        <!-- 压掉框架自身的 DEBUG 噪音 -->
+        <Logger name="org.springframework" level="INFO" >
+            <appender-ref ref="Console"/>
+        </Logger>
+        <Logger name="org.apache.ibatis" level="INFO"/>
+        <Logger name="com.zaxxer.hikari" level="INFO"/>
+
+        <!-- 业务包按需放开；生产保持 INFO，本地调试改 DEBUG -->
+        <Logger name="cn.timebusker.util" level="DEBUG"/>
+
+        <!-- root 从 ALL 收紧到 INFO，避免全量 DEBUG/TRACE 拖慢 IO 并刷屏 -->
+        <Root level="INFO">
+            <appender-ref ref="Console"/>
+            <appender-ref ref="RollingFileInfo"/>
+            <appender-ref ref="RollingFileWarn"/>
+            <appender-ref ref="RollingFileError"/>
+        </Root>
     </loggers>
 </configuration>
