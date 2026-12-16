@@ -7,36 +7,53 @@
     <name>fyErp</name>
     <groupId>fy.erp</groupId>
     <artifactId>fyErp</artifactId>
-    <version>${fyErp.version}</version>
+    <version>1.0-SNAPSHOT</version>
     <packaging>pom</packaging>
     <modules>
         <module>gateway</module>
+        <module>common</module>
+        <module>auth</module>
+        <module>masterdata</module>
+        <module>sales</module>
+        <module>inventory</module>
+        <module>procurement</module>
+        <module>ai</module>
     </modules>
 
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>4.0.10</version>
+        <relativePath/>
+    </parent>
+
     <properties>
-        <spring-boot.version>4.0.10</spring-boot.version>
-        <fyErp.version>1.0-SNAPSHOT</fyErp.version>
         <java.version>25</java.version>
         <maven.compiler.source>25</maven.compiler.source>
         <maven.compiler.target>25</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <!-- spring cloud  -->
-        <spring-cloud-alibaba-nacos.version>2025.1.0.0</spring-cloud-alibaba-nacos.version>
-        <spring-cloud-alibaba.version>2025.1.0.0</spring-cloud-alibaba.version>
-        <spring-cloud.version>2025.1.5</spring-cloud.version>
+        <spring.cloud.alibaba.nacos.version>2025.1.0.0</spring.cloud.alibaba.nacos.version>
+        <spring.cloud.alibaba.version>2025.1.0.0</spring.cloud.alibaba.version>
+        <spring.cloud.version>2025.1.5</spring.cloud.version>
         <!-- spring cloud  -->
-        <gateway.version>5.1.0</gateway.version>
+        <!-- spring boot  -->
+        <spring.boot.version>4.0.10</spring.boot.version>
 
+        <spring.gateway.webflux.version>5.1.0</spring.gateway.webflux.version>
     </properties>
 
-    <!-- 子项目默认依赖版本-->
+
+
+
+    <!-- 子项目依赖管理默认使用 BOM 管理版本  -->
     <dependencyManagement>
         <dependencies>
             <!-- Spring Cloud BOM -->
             <dependency>
                 <groupId>org.springframework.cloud</groupId>
                 <artifactId>spring-cloud-dependencies</artifactId>
-                <version>${spring-cloud.version}</version>
+                <version>${spring.cloud.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
@@ -45,50 +62,56 @@
             <dependency>
                 <groupId>com.alibaba.cloud</groupId>
                 <artifactId>spring-cloud-alibaba-dependencies</artifactId>
-                <version>${spring-cloud-alibaba.version}</version>
+                <version>${spring.cloud.alibaba.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
 
+            <!-- Spring Boot BOM -->
             <dependency>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-dependencies</artifactId>
-                <version>${spring-boot.version}</version>
+                <version>${spring.boot.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
+            <!--   Nacos 服务发现 -->
+            <dependency><groupId>com.alibaba.cloud</groupId>
+                <artifactId>spring-cloud-starter-alibaba-nacos-discovery</artifactId>
+                <version>${spring.cloud.alibaba.nacos.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
+            <!--    Nacos 配置中心  -->
+            <dependency>
+                <groupId>com.alibaba.cloud</groupId>
+                <artifactId>spring-cloud-starter-alibaba-nacos-config</artifactId>
+                <version>${spring.cloud.alibaba.nacos.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
+            <!-- Spring Cloud Gateway -->
+            <dependency>
+                <groupId>org.springframework.cloud</groupId>
+                <artifactId>spring-cloud-starter-gateway-server-webflux</artifactId>
+                <version>${spring.gateway.webflux.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
+            <!-- 负载均衡 -->
+            <dependency>
+                <groupId>org.springframework.cloud</groupId>
+                <artifactId>spring-cloud-starter-loadbalancer</artifactId>
+                <version>${spring.gateway.webflux.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
 
         </dependencies>
     </dependencyManagement>
-
-    <!--  fyErp依赖管理 -->
-    <dependencies>
-        <!-- Spring Cloud 依赖管理 -->
-        <dependency>
-            <groupId>org.springframework.cloud</groupId>
-            <artifactId>spring-cloud-dependencies</artifactId>
-            <version>${spring-cloud.version}</version>
-            <type>pom</type>
-            <scope>import</scope>
-        </dependency>
-
-        <!-- Spring Cloud Alibaba 依赖管理 -->
-        <dependency>
-            <groupId>com.alibaba.cloud</groupId>
-            <artifactId>spring-cloud-alibaba-dependencies</artifactId>
-            <version>${spring-cloud-alibaba.version}</version>
-            <type>pom</type>
-            <scope>import</scope>
-        </dependency>
-
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-dependencies</artifactId>
-            <version>${spring-boot.version}</version>
-            <type>pom</type>
-            <scope>import</scope>
-        </dependency>
-
-    </dependencies>
 
 </project>
