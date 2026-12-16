@@ -19,6 +19,13 @@
     </properties>
 
     <dependencies>
+        <!-- 默认日志依赖 -->
+        <!-- TODO 修复日志配置不生效bug-->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-log4j2</artifactId>
+        </dependency>
+
     </dependencies>
 
 </project>

@@ -11,7 +11,7 @@
         <artifactId>fyErp</artifactId>
         <version>1.0-SNAPSHOT</version>
     </parent>
-    <packaging>pom</packaging>
+    <packaging>jar</packaging>
     <artifactId>gateway</artifactId>
 
     <properties>
@@ -21,6 +21,7 @@
     </properties>
 
     <dependencies>
+        <!-- 版本由 spring-cloud-alibaba-dependencies BOM 自动决定 -->
         <dependency>
             <groupId>org.springframework.cloud</groupId>
             <artifactId>spring-cloud-starter-gateway-server-webflux</artifactId>
@@ -32,6 +33,24 @@
             <artifactId>spring-cloud-starter-loadbalancer</artifactId>
         </dependency>
 
+        <!-- Nacos 服务发现 -->
+        <dependency>
+            <groupId>com.alibaba.cloud</groupId>
+            <artifactId>spring-cloud-starter-alibaba-nacos-discovery</artifactId>
+        </dependency>
+
+        <!-- Nacos 配置中心 -->
+        <dependency>
+            <groupId>com.alibaba.cloud</groupId>
+            <artifactId>spring-cloud-starter-alibaba-nacos-config</artifactId>
+        </dependency>
+        <!-- 版本由 spring-cloud-alibaba-dependencies BOM 自动决定 -->
+
+        <dependency>
+            <groupId>fy.erp.common</groupId>
+            <artifactId>log</artifactId>
+            <version>1.0-SNAPSHOT</version>
+        </dependency>
     </dependencies>
 
 </project>

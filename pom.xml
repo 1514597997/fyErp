@@ -31,6 +31,7 @@
         <java.version>25</java.version>
         <maven.compiler.source>25</maven.compiler.source>
         <maven.compiler.target>25</maven.compiler.target>
+        <maven.compiler.plugin.version>3.16.0</maven.compiler.plugin.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <!-- spring cloud  -->
         <spring.cloud.alibaba.nacos.version>2025.1.0.0</spring.cloud.alibaba.nacos.version>
@@ -40,7 +41,9 @@
         <!-- spring boot  -->
         <spring.boot.version>4.0.10</spring.boot.version>
 
-        <spring.gateway.webflux.version>5.1.0</spring.gateway.webflux.version>
+        <spring.slf4j.log4j2.version>4.2.0</spring.slf4j.log4j2.version>
+
+        <mybatis.plus.version>3.5.19</mybatis.plus.version>
     </properties>
 
 
@@ -67,51 +70,48 @@
                 <scope>import</scope>
             </dependency>
 
-            <!-- Spring Boot BOM -->
             <dependency>
-                <groupId>org.springframework.boot</groupId>
-                <artifactId>spring-boot-dependencies</artifactId>
-                <version>${spring.boot.version}</version>
+                <groupId>com.baomidou</groupId>
+                <artifactId>mybatis-plus-bom</artifactId>
+                <version>${mybatis.plus.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
-
-            <!--   Nacos 服务发现 -->
-            <dependency><groupId>com.alibaba.cloud</groupId>
-                <artifactId>spring-cloud-starter-alibaba-nacos-discovery</artifactId>
-                <version>${spring.cloud.alibaba.nacos.version}</version>
-                <type>pom</type>
-                <scope>import</scope>
-            </dependency>
-
-            <!--    Nacos 配置中心  -->
-            <dependency>
-                <groupId>com.alibaba.cloud</groupId>
-                <artifactId>spring-cloud-starter-alibaba-nacos-config</artifactId>
-                <version>${spring.cloud.alibaba.nacos.version}</version>
-                <type>pom</type>
-                <scope>import</scope>
-            </dependency>
-
-            <!-- Spring Cloud Gateway -->
-            <dependency>
-                <groupId>org.springframework.cloud</groupId>
-                <artifactId>spring-cloud-starter-gateway-server-webflux</artifactId>
-                <version>${spring.gateway.webflux.version}</version>
-                <type>pom</type>
-                <scope>import</scope>
-            </dependency>
-
-            <!-- 负载均衡 -->
-            <dependency>
-                <groupId>org.springframework.cloud</groupId>
-                <artifactId>spring-cloud-starter-loadbalancer</artifactId>
-                <version>${spring.gateway.webflux.version}</version>
-                <type>pom</type>
-                <scope>import</scope>
-            </dependency>
-
         </dependencies>
     </dependencyManagement>
+
+    <dependencies>
+
+
+    </dependencies>
+
+    <build>
+        <plugins>
+
+            <!-- 指定 Java 编译器插件版本 -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>${maven.compiler.plugin.version}</version>
+                <configuration>
+                    <source>${java.version}</source>
+                    <target>${java.version}</target>
+                    <encoding>${project.build.sourceEncoding}</encoding>
+                </configuration>
+            </plugin>
+
+            <!-- 使用 maven-dependency-plugin 排除传递引入的默认 Logback 日志 starter -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-dependency-plugin</artifactId>
+                <configuration>
+                    <excludes>
+                        <!-- 全局排除所有传递引入的默认 Logback 日志 starter -->
+                        <exclude>org.springframework.boot:spring-boot-starter-logging</exclude>
+                    </excludes>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
 
 </project>
