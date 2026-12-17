@@ -70,6 +70,7 @@
                 <scope>import</scope>
             </dependency>
 
+            <!-- MyBatis Plus BOM  -->
             <dependency>
                 <groupId>com.baomidou</groupId>
                 <artifactId>mybatis-plus-bom</artifactId>
@@ -90,6 +91,7 @@
                 </exclusions>
             </dependency>
 
+            <!-- 移除 spring-boot-starter 的 logging日志 依赖 -->
             <dependency>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-starter</artifactId>

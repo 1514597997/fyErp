@@ -12,8 +12,8 @@ spring:
       username:  ${fy-erp-nacos-username}
       password: ${fy-erp-nacos-password}
       config:
-        namespace: public
-        group: DEFAULT_GROUP
+        namespace: ${fy-erp-nacos-namespace:dev}
+        group: ${fy-erp-nacos-group:DEFAULT_GROUP}
     gateway:
       server:
         webflux:

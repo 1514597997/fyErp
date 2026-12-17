@@ -20,8 +20,9 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
 
+    <!-- 版本由 spring-cloud-alibaba-dependencies BOM 自动决定 -->
     <dependencies>
-        <!-- 版本由 spring-cloud-alibaba-dependencies BOM 自动决定 -->
+        <!-- Spring Cloud Gateway Starter -->
         <dependency>
             <groupId>org.springframework.cloud</groupId>
             <artifactId>spring-cloud-starter-gateway-server-webflux</artifactId>
@@ -45,11 +46,11 @@
             <artifactId>spring-cloud-starter-alibaba-nacos-config</artifactId>
         </dependency>
 
-        <!-- 版本由 spring-cloud-alibaba-dependencies BOM 自动决定 -->
+        <!-- log -->
         <dependency>
             <groupId>fy.erp.common</groupId>
             <artifactId>log</artifactId>
-            <version>1.0-SNAPSHOT</version>
+            <version>${project.version}</version>
         </dependency>
 
     </dependencies>
