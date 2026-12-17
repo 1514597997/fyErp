@@ -1,11 +1,7 @@
-server:
-  port: 8090
 spring:
-  application:
-    name: fyErpMasterData
   config:
     import:
-      - optional:nacos:nacos-config.yml
+      - optional:nacos:fy-erp-masterdata.yml?group=fy-erp-masterdata&refreshEnabled=true
   cloud:
     nacos:
       server-addr: ${fy-erp-nacos-server-addr}
@@ -13,9 +9,8 @@ spring:
       password: ${fy-erp-nacos-password}
       config:
         namespace: ${fy-erp-nacos-namespace:dev}
+      discovery:
+        server-addr: ${spring.cloud.nacos.server-addr}
+        service: fy-erp-masterdata
+        namespace: ${fy-erp-nacos-namespace:dev}
         group: ${fy-erp-nacos-group:fy-erp-masterdata}
-  datasource:
-    driver-class-name: ${fy-erp-datasource-driver-class-name}
-    url: ${fy-erp-datasource-url}
-    username: ${fy-erp-datasource-username}
-    password: ${fy-erp-datasource-password}
