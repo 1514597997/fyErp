@@ -13,7 +13,7 @@ spring:
       password: ${fy-erp-nacos-password}
       config:
         namespace: ${fy-erp-nacos-namespace:dev}
-        group: ${fy-erp-nacos-group:DEFAULT_GROUP}
+        group: ${fy-erp-nacos-group:fy-erp-masterdata}
   datasource:
     driver-class-name: ${fy-erp-datasource-driver-class-name}
     url: ${fy-erp-datasource-url}

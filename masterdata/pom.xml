@@ -61,5 +61,11 @@
             <artifactId>mysql-connector-j</artifactId>
             <scope>runtime</scope>
         </dependency>
+
+        <dependency>
+            <groupId>fy.erp.common</groupId>
+            <artifactId>log</artifactId>
+            <version>${project.version}</version>
+        </dependency>
     </dependencies>
 </project>
