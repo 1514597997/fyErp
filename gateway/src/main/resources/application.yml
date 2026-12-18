@@ -14,24 +14,29 @@ spring:
       config:
         namespace: ${fy-erp-nacos-namespace:dev}
         group: ${fy-erp-nacos-group:fy-erp-gateway}
-
+      discovery:
+        server-addr: ${spring.cloud.nacos.server-addr}
+        service: fy-erp-gateway
+        namespace: ${fy-erp-nacos-namespace:dev}
+        group: ${fy-erp-nacos-group:fy-erp}
     gateway:
       server:
         webflux:
           discovery:
             locator:
+              # 启用服务发现
               enabled: true
           routes:
             # 路由配置
-#            - id: user-service
-#              uri: lb://user-service     # lb:// 走 Nacos 负载均衡
-#              predicates:
-#                - Path=/users/**
-#              filters:
-#                - StripPrefix=1
-#            - id: order-service
-#              uri: lb://order-service
-#              predicates:
-#                - Path=/orders/**
-#              filters:
-#                - StripPrefix=1
+            - id: fy-erp-masterdata
+              uri: lb://fy-erp-masterdata     # lb:// 走 Nacos 负载均衡
+              predicates:
+                - Path=/masterdata/**
+              filters:
+                - StripPrefix=1
+            - id: fy-erp-inventory
+              uri: lb://fy-erp-inventory
+              predicates:
+                - Path=/inventory/**
+              filters:
+                - StripPrefix=1

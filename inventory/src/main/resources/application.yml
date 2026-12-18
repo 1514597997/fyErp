@@ -1,0 +1,17 @@
+spring:
+  config:
+    import:
+      - optional:nacos:fy-erp-inventory.yml?group=fy-erp-inventory&refreshEnabled=true
+  cloud:
+    nacos:
+      server-addr: ${fy-erp-nacos-server-addr}
+      username:  ${fy-erp-nacos-username}
+      password: ${fy-erp-nacos-password}
+      config:
+        namespace: ${fy-erp-nacos-namespace:dev}
+      discovery:
+        server-addr: ${spring.cloud.nacos.server-addr}
+        service: fy-erp-inventory
+        namespace: ${fy-erp-nacos-namespace:dev}
+        group: ${fy-erp-nacos-group:fy-erp}
+
