@@ -12,7 +12,6 @@
     <artifactId>common</artifactId>
     <packaging>pom</packaging>
     <modules>
-        <module>core</module>
         <module>web</module>
         <module>security</module>
         <module>mybatis</module>
@@ -21,6 +20,7 @@
         <module>api</module>
         <module>log</module>
         <module>tenant</module>
+        <module>core</module>
     </modules>
 
     <properties>
@@ -28,5 +28,30 @@
         <maven.compiler.target>25</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
+
+
+
+    <dependencies>
+        <!-- jackson 数据绑定 -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+        </dependency>
+        <!-- jackson 时间处理 -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.datatype</groupId>
+            <artifactId>jackson-datatype-jsr310</artifactId>
+        </dependency>
+        <!-- jackson 注解 -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-annotations</artifactId>
+        </dependency>
+        <!-- lombok -->
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+        </dependency>
+    </dependencies>
 
 </project>

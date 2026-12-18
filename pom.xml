@@ -44,6 +44,8 @@
         <spring.slf4j.log4j2.version>4.2.0</spring.slf4j.log4j2.version>
 
         <mybatis.plus.version>3.5.19</mybatis.plus.version>
+
+        <jackson.version>2.23.1</jackson.version>
     </properties>
 
 
@@ -103,13 +105,16 @@
                 </exclusions>
             </dependency>
 
+            <dependency>
+                <groupId>com.fasterxml.jackson</groupId>
+                <artifactId>jackson-bom</artifactId>
+                <version>${jackson.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
         </dependencies>
     </dependencyManagement>
 
-    <dependencies>
-
-
-    </dependencies>
 
     <build>
         <plugins>
