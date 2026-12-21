@@ -1,8 +1,10 @@
 package fy.erp.common.core.enums;
 
-import lombok.Getter;
 
-@Getter
+import lombok.Data;
+import lombok.ToString;
+
+@ToString
 public enum ResultEnum implements IResultCode{
 
     SUCCESS(200, "成功"),
@@ -19,4 +21,14 @@ public enum ResultEnum implements IResultCode{
         this.message = message;
     }
 
+
+    @Override
+    public int getCode() {
+        return 0;
+    }
+
+    @Override
+    public String getMessage() {
+        return "";
+    }
 }

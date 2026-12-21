@@ -50,7 +50,6 @@
 
 
 
-
     <!-- 子项目依赖管理默认使用 BOM 管理版本  -->
     <dependencyManagement>
         <dependencies>
