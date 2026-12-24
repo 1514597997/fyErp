@@ -1,4 +1,4 @@
-package fy.erp.common.core.entity;
+package fy.erp.common.core.result;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;

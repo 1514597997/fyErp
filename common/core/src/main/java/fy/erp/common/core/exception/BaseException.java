@@ -1,19 +1,31 @@
 package fy.erp.common.core.exception;
 
-import lombok.Data;
+import fy.erp.common.core.enums.ResultEnum;
+import lombok.Getter;
 
+import java.io.Serial;
 import java.io.Serializable;
 
-@Data
+@Getter
 public class BaseException extends RuntimeException implements Serializable{
 
+    @Serial
     private static final long serialVersionUID = 1L;
 
-    private String code;
-    private String message;
-    public BaseException(String code, String message) {
+    private final int code;
+    public BaseException(int code, String message) {
+        super(message);
         this.code = code;
-        this.message = message;
+    }
+
+    public BaseException(int code, String message, Throwable cause) {
+        super(message, cause);
+        this.code = code;
+    }
+
+    public BaseException(String message) {
+        super(message);
+        this.code = ResultEnum.ERROR.getCode();
     }
 
 }

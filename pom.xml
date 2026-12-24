@@ -28,11 +28,14 @@
     </parent>
 
     <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+        <maven.compiler.encoding>UTF-8</maven.compiler.encoding>
+
         <java.version>25</java.version>
         <maven.compiler.source>25</maven.compiler.source>
         <maven.compiler.target>25</maven.compiler.target>
         <maven.compiler.plugin.version>3.16.0</maven.compiler.plugin.version>
-        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <!-- spring cloud  -->
         <spring.cloud.alibaba.nacos.version>2025.1.0.0</spring.cloud.alibaba.nacos.version>
         <spring.cloud.alibaba.version>2025.1.0.0</spring.cloud.alibaba.version>
