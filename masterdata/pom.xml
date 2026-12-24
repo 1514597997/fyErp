@@ -20,15 +20,10 @@
     <!-- 版本由 spring-cloud-alibaba-dependencies BOM 自动决定 -->
     <dependencies>
 
-        <!-- Spring Cloud Starter -->
-<!--        <dependency>-->
-<!--            <groupId>org.springframework.cloud</groupId>-->
-<!--            <artifactId>spring-cloud-starter</artifactId>-->
-<!--        </dependency>-->
-
         <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-webmvc</artifactId>
+            <groupId>fy.erp.common</groupId>
+            <artifactId>web</artifactId>
+            <version>${project.version}</version>
         </dependency>
 
         <!-- 负载均衡 -->
@@ -67,5 +62,7 @@
             <artifactId>log</artifactId>
             <version>${project.version}</version>
         </dependency>
+
+
     </dependencies>
 </project>

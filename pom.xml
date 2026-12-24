@@ -130,6 +130,16 @@
                     <source>${java.version}</source>
                     <target>${java.version}</target>
                     <encoding>${project.build.sourceEncoding}</encoding>
+                    <!-- JDK 23+ 默认不执行 classpath 上的注解处理器，需显式启用 -->
+                    <proc>full</proc>
+                    <!-- 显式声明 Lombok 注解处理器（JDK 25 必需），否则 @Getter/@Data 不生成代码 -->
+                    <annotationProcessorPaths>
+                        <path>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                            <version>${lombok.version}</version>
+                        </path>
+                    </annotationProcessorPaths>
                 </configuration>
             </plugin>
 

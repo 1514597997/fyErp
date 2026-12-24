@@ -10,6 +10,8 @@ public class TestController {
 
     @GetMapping("/test")
     public String test() {
-        return "test";
+        int a = 1;
+        int b = 0;
+        return String.valueOf(a/b);
     }
 }
