@@ -1,6 +1,8 @@
 package fy.erp.common.core.exception;
 
 
+
+
 import lombok.Getter;
 
 import java.io.Serial;
@@ -23,6 +25,8 @@ public class BaseException extends RuntimeException implements Serializable{
         super(message);
         this.rollback = rollback;
     }
+
+
 
 
 }

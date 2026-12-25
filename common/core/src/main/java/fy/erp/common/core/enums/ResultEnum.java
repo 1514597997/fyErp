@@ -15,7 +15,9 @@ public enum ResultEnum  {
     FORBIDDEN(403, "无权限访问"),
     NOT_FOUND(404, "未找到资源"),
     METHOD_NOT_ALLOWED(405, "请求方法不支持"),
-    ERROR(500, "服务器错误");
+    ERROR(500, "服务器错误"),
+    ERROR_SERVICE(500, "业务异常");
+
     private final int code;
     private final String message;
 

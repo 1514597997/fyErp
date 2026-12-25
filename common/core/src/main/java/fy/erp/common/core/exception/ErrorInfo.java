@@ -40,4 +40,19 @@ public class ErrorInfo implements Serializable {
      * 错误类型
      */
     private String error;
+
+    public ErrorInfo(Integer status, OffsetDateTime timestamp, String message, String path, String error) {
+        this.status = status;
+        this.timestamp = timestamp;
+        this.message = message;
+        this.path = path;
+        this.error = error;
+    }
+
+    public  ErrorInfo( OffsetDateTime timestamp, String message, String path, String error) {
+        this.timestamp = timestamp;
+        this.message = message;
+        this.path = path;
+        this.error = error;
+    }
 }
