@@ -870,7 +870,7 @@ mvn clean install -DskipTests
 mvn -pl fyerp-sales -am spring-boot:run
 ```
 
-**容器化**：每个服务提供 `Dockerfile`（多阶段构建，基于 `eclipse-temurin:21-jre`），配合 `docker-compose.yml` 编排；生产建议 K8s + HPA，网关与无状态服务多副本。
+**容器化**：每个服务提供 `Dockerfile`（多阶段构建，基于 `eclipse-temurin:21-jre`），配合 `docker-compose.yml` 编排；生产建议 K8s + HPA，网关 与 无状态服务多副本。
 
 **学习路线建议**
 

@@ -4,19 +4,23 @@ package fy.erp.common.core.enums;
 import lombok.Getter;
 import lombok.ToString;
 
+/**
+ * I18N 统一结果码
+ */
 @Getter
 @ToString
 public enum ResultEnum  {
 
-    SUCCESS(200, "操作成功"),
-    BAD_REQUEST(400, "请求参数错误"),
 
-    UNAUTHORIZED(401, "未授权/未登录"),
-    FORBIDDEN(403, "无权限访问"),
-    NOT_FOUND(404, "未找到资源"),
-    METHOD_NOT_ALLOWED(405, "请求方法不支持"),
-    ERROR(500, "服务器错误"),
-    ERROR_SERVICE(500, "业务异常");
+    SUCCESS(200, "result.success"),
+    BAD_REQUEST(400, "result.bad_request"),
+
+    UNAUTHORIZED(401, "result.unauthorized"),
+    FORBIDDEN(403, "result.forbidden"),
+    NOT_FOUND(404, "result.not_found"),
+    METHOD_NOT_ALLOWED(405, "result.method_not_allowed"),
+    ERROR(500, "result.error"),
+    ERROR_SERVICE(500, "result.error_service");
 
     private final int code;
     private final String message;
