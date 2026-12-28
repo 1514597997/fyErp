@@ -27,7 +27,7 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(fy.erp.common.core.exception.BaseException.class)
     public Result<ErrorInfo> handleBaseException(BaseException baseException, HttpServletRequest request) {
-        log.error("业务异常:{}",baseException.getMessage(),baseException);
+        log.error(messageUtils.getMessage("GlobalExceptionHandler.BaseException",baseException.getMessage()),baseException);
         //TODO业务异常处理执行回滚sql
         if(baseException.isRollback()){
             //执行回滚sql
