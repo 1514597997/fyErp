@@ -49,10 +49,11 @@ public class ErrorInfo implements Serializable {
         this.error = error;
     }
 
-    public  ErrorInfo( OffsetDateTime timestamp, String message, String path, String error) {
+    public ErrorInfo( OffsetDateTime timestamp, String message, String path, String error) {
         this.timestamp = timestamp;
         this.message = message;
         this.path = path;
         this.error = error;
     }
+
 }

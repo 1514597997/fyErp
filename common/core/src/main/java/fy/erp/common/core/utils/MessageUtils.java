@@ -26,6 +26,8 @@ public class MessageUtils {
 
     /**
      * 严格模式：找不到 key 时抛 NoSuchMessageException
+     * @param code 资源文件 key
+     * @param args MessageFormat 占位符参数（{0}、{1}...），可空
      */
     public String getMessageStrict(String code, Object... args) {
         return messageSource.getMessage(code, args, LocaleContextHolder.getLocale());
@@ -33,6 +35,9 @@ public class MessageUtils {
 
     /**
      * 兜底模式：找不到 key 时返回指定的默认文案。
+     * @param code 资源文件 key
+     * @param args MessageFormat 占位符参数（{0}、{1}...），可空
+     * @param defaultMessage 默认文案，作为占位符参数时无效
      */
     public String getMessageOrDefault(String code, String defaultMessage, Object... args) {
         return messageSource.getMessage(code, args, defaultMessage, LocaleContextHolder.getLocale());
@@ -40,6 +45,9 @@ public class MessageUtils {
 
     /**
      * 显式指定 Locale（可选，仅异步/跨语言场景需要）。
+     * @param code 资源文件 key
+     * @param args MessageFormat 占位符参数（{0}、{1}...），可空
+     * @param locale 区域信息
      */
     public String getMessage(String code, Object[] args, Locale locale) {
         return messageSource.getMessage(code, args, code, locale);
