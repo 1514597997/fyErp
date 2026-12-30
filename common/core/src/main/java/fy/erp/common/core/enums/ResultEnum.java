@@ -12,15 +12,15 @@ import lombok.ToString;
 public enum ResultEnum  {
 
 
-    SUCCESS(200, "result.success"),
-    BAD_REQUEST(400, "result.bad_request"),
+    SUCCESS(200, "core.result.success"),
+    BAD_REQUEST(400, "core.result.bad_request"),
 
-    UNAUTHORIZED(401, "result.unauthorized"),
-    FORBIDDEN(403, "result.forbidden"),
-    NOT_FOUND(404, "result.not_found"),
-    METHOD_NOT_ALLOWED(405, "result.method_not_allowed"),
-    ERROR(500, "result.error"),
-    ERROR_SERVICE(500, "result.error_service");
+    UNAUTHORIZED(401, "core.result.unauthorized"),
+    FORBIDDEN(403, "core.result.forbidden"),
+    NOT_FOUND(404, "core.result.not_found"),
+    METHOD_NOT_ALLOWED(405, "core.result.method_not_allowed"),
+    ERROR(500, "core.result.error"),
+    ERROR_SERVICE(500, "core.result.error_service");
 
     private final int code;
     private final String message;

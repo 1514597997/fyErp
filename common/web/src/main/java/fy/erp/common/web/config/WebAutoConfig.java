@@ -1,7 +1,9 @@
 package fy.erp.common.web.config;
 
+import fy.erp.common.core.I18.I18nBasenamesProvider;
 import fy.erp.common.web.exception.GlobalExceptionHandler;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
+import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Import;
 
 /**
@@ -11,4 +13,9 @@ import org.springframework.context.annotation.Import;
 @AutoConfiguration
 @Import(GlobalExceptionHandler.class)
 public class WebAutoConfig {
+
+    @Bean
+    public I18nBasenamesProvider webI18nBasenamesProvider() {
+        return () -> new String[]{"i18n/web_messages"};
+    }
 }
