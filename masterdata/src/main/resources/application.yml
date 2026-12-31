@@ -15,3 +15,4 @@ spring:
         namespace: ${fy-erp-nacos-namespace:dev}
         group: ${fy-erp-nacos-group:fy-erp}
 
+
